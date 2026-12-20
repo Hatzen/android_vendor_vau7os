@@ -18,7 +18,6 @@ PRODUCT_PACKAGES += \
     LinuxWiki \
     LLM \
     Maps \
-    Office \
     Parannoying \
     SkyMap \
     Stepsy \

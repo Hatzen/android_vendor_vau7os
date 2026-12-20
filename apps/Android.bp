@@ -19,7 +19,7 @@ android_app_import {
 
 android_app_import {
     name: "Backup",
-    apk: "Backup/com.machiav3lli.backup_8331.apk",
+    apk: "Backup/Neo_Backup_8.4.0-1_release.apk",
     presigned: true,
     preprocessed: true,
     product_specific: true,
@@ -87,15 +87,12 @@ android_app_import {
 
 android_app_import {
     name: "Files",
-    apk: "Files/MiXplorer_v6.71.10_B26080710.apk",
+    apk: "Files/MaterialFiles_v1.7.5_fdroid.apk",
     certificate: "platform",
     product_specific: true,
     dex_preopt: {
         enabled: false,
     },
-    optional_uses_libs: [
-        "com.sec.android.app.multiwindow",
-    ],
 }
 
 // Note: Insular / Island defines an activity with ACTION_INSTALL_PACKAGE.
@@ -319,6 +316,10 @@ android_app_import {
     ],
 }
 
+// Note: Collabora Office official binary is excluded from ROM redistribution due to
+// Collabora Productivity trademark policy. Users can download the official unmodified APK
+// directly into an SD bundle via VaultOs GUI Installer -> '3 Prepare SD Card'.
+/*
 android_app_import {
     name: "Office",
     apk: "Office/collabora-office-mobile-25.04-snapshot-arm64-v8a-2026-02-14.apk",
@@ -333,6 +334,7 @@ android_app_import {
         "androidx.window.sidecar",
     ],
 }
+*/
 
 android_app_import {
     name: "Parannoying",
