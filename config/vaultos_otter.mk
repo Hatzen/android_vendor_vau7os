@@ -28,6 +28,9 @@ PRODUCT_GMS_CLIENTID_BASE := android-uniscope
 
 
 
+# Optional private release-keys signing (never committed to git)
+-include vendor/lineage-priv/keys/keys.mk
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=SHIFT/otter/otter:14/SOS.6.7.20260712/20260712:user/release-keys \
     DeviceProduct=otter
