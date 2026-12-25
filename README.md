@@ -1,6 +1,6 @@
-# VaultOs Vendor Tree (`vendor/vaultos`)
+# VAU7OS Vendor Tree (`vendor/vaultos`)
 
-This repository contains the ROM-level customization layer for **VaultOs** on the SHIFTphone 8 (`otter`):
+This repository contains the ROM-level customization layer for **VAU7OS** on the SHIFTphone 8 (`otter`):
 - Modern Runtime Resource Overlays (RRO) for `android`, `com.android.systemui`, and `com.android.providers.settings`
 - OS makefiles and product definition (`vaultos_otter`)
 - Security configurations, component overrides, and privileged permissions

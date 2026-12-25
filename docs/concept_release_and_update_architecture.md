@@ -1,7 +1,7 @@
-# VaultOs Release, Signing, and Update Architecture Concept
+# VAU7OS Release, Signing, and Update Architecture Concept
 
 ## 1. Executive Summary & Vision
-VaultOs is designed as an ultra-secure, privacy-first, air-gapped mobile operating system based on Android 16 / LineageOS 23.2 for the SHIFTphone 8 (`otter`).
+VAU7OS is designed as an ultra-secure, privacy-first, air-gapped mobile operating system based on Android 16 / LineageOS 23.2 for the SHIFTphone 8 (`otter`).
 This document outlines the architecture for:
 - Sovereign release distribution and hosting.
 - Separation of official production signed builds vs community builds.
@@ -15,7 +15,7 @@ This document outlines the architecture for:
 ### 2.1 The Two-Tier Build Model
 To maintain transparency and allow open-source verification while guaranteeing official integrity:
 
-1. **Official Release Builds (Signed by VaultOs Private Keys)**:
+1. **Official Release Builds (Signed by VAU7OS Private Keys)**:
    - Built exclusively in a secure, isolated CI/CD or air-gapped build machine.
    - Signed with private cryptographic keys (`releasekey`, `platform`, `shared`, `media`, `networkstack`, and custom `AVB` / Android Verified Boot keys).
    - Private keys are stored strictly in an encrypted, offline/private repository (`vaultos-secrets` / HSM), never committed to public git.
@@ -118,7 +118,7 @@ sha256sum --check SHA256SUMS
 
 ## 6. Custom Otter Control System & In-OS Updater Extension
 
-The `CustomOtterControl` app inside VaultOs serves as the device's sovereign security control center:
+The `CustomOtterControl` app inside VAU7OS serves as the device's sovereign security control center:
 1. **Fastboot / Recovery Shortcut & OEM Control**:
    - Directly triggers elevated system reboots into `bootloader` or `recovery` for easy flashing.
    - Provides clear visual alerts regarding risks: bootloader lock/unlock, carrier/ISP man-in-the-middle attacks, and backup requirements.
