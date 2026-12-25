@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: 2026 VAU7OS
+// SPDX-License-Identifier: Apache-2.0
+//
+
+runtime_resource_overlay {
+    name: "SettingsResVau7Os",
+    product_specific: true,
+    sdk_version: "current",
+    resource_dirs: ["res"],
+}
+

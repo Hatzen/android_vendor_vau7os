@@ -30,11 +30,11 @@ if [ -f "$SRC_ZIM" ] && [ ! -f "$DEST_DIR/$ZIM_FILE" ]; then
     fi
 fi
 
-# Create standard Neo Backup & SD/Internal VaultOs bundle directories
-for VAULT_DIR in "/data/media/0/VaultOs/Backups" "/data/media/0/vaultos"; do
+# Create standard Neo Backup & SD/Internal VAU7OS bundle directories
+for VAULT_DIR in "/data/media/0/VAU7OS/Backups" "/data/media/0/vau7os"; do
     if [ ! -d "$VAULT_DIR" ]; then
         mkdir -p "$VAULT_DIR"
-        chmod 0771 "/data/media/0/VaultOs" 2>/dev/null || true
+        chmod 0771 "/data/media/0/VAU7OS" 2>/dev/null || true
         chmod 0771 "$VAULT_DIR"
     fi
 done

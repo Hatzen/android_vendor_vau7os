@@ -1,5 +1,5 @@
 //
-// SPDX-FileCopyrightText: 2026 VaultOs
+// SPDX-FileCopyrightText: 2026 VAU7OS
 // SPDX-License-Identifier: Apache-2.0
 //
 
@@ -44,7 +44,7 @@ android_app_import {
 
 android_app_import {
     name: "eSpeak",
-    apk: "eSpeak/com.reecedunn.espeak_22-vaultos.apk",
+    apk: "eSpeak/com.reecedunn.espeak_22-vau7os.apk",
     certificate: "platform",
     product_specific: true,
     dex_preopt: {
@@ -318,7 +318,7 @@ android_app_import {
 
 // Note: Collabora Office official binary is excluded from ROM redistribution due to
 // Collabora Productivity trademark policy. Users can download the official unmodified APK
-// directly into an SD bundle via VaultOs GUI Installer -> '3 Prepare SD Card'.
+// directly into an SD bundle via VAU7OS GUI Installer -> '3 Prepare SD Card'.
 /*
 android_app_import {
     name: "Office",

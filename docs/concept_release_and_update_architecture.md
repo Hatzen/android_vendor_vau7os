@@ -18,22 +18,22 @@ To maintain transparency and allow open-source verification while guaranteeing o
 1. **Official Release Builds (Signed by VAU7OS Private Keys)**:
    - Built exclusively in a secure, isolated CI/CD or air-gapped build machine.
    - Signed with private cryptographic keys (`releasekey`, `platform`, `shared`, `media`, `networkstack`, and custom `AVB` / Android Verified Boot keys).
-   - Private keys are stored strictly in an encrypted, offline/private repository (`vaultos-secrets` / HSM), never committed to public git.
+   - Private keys are stored strictly in an encrypted, offline/private repository (`vau7os-secrets` / HSM), never committed to public git.
    - Target devices running official builds have the custom AVB root of trust locked into the hardware Keystore (`avb_custom_key`). This guarantees that any malicious payload or ISP injection will cause the bootloader to reject booting.
 
 2. **Community / Developer Builds**:
-   - The public repositories (`android_vendor_vaultos`, `android_device_shift_otter`, `android_kernel_shift_qcm6490`) allow any developer or researcher to compile `user` or `userdebug` builds with standard AOSP/Lineage test-keys.
+   - The public repositories (`android_vendor_vau7os`, `android_device_shift_otter`, `android_kernel_shift_qcm6490`) allow any developer or researcher to compile `user` or `userdebug` builds with standard AOSP/Lineage test-keys.
    - Fully reproducible, allowing external auditing of all source modifications.
 
 ### 2.2 Key Generation Protocol (Official Private Keys)
 Official keys should be generated using AOSP `development/tools/make_key`:
 ```bash
 # Generate 4096-bit RSA keys for Android Verified Boot and APK signing
-development/tools/make_key releasekey '/CN=VaultOs ReleaseKey/'
-development/tools/make_key platform '/CN=VaultOs Platform/'
-development/tools/make_key shared '/CN=VaultOs Shared/'
-development/tools/make_key media '/CN=VaultOs Media/'
-development/tools/make_key networkstack '/CN=VaultOs NetworkStack/'
+development/tools/make_key releasekey '/CN=VAU7OS ReleaseKey/'
+development/tools/make_key platform '/CN=VAU7OS Platform/'
+development/tools/make_key shared '/CN=VAU7OS Shared/'
+development/tools/make_key media '/CN=VAU7OS Media/'
+development/tools/make_key networkstack '/CN=VAU7OS NetworkStack/'
 ```
 And generate AVB custom key:
 ```bash
@@ -46,14 +46,14 @@ avbtool extract_public_key --key avb.pem --output avb_pk.bin
 ## 3. ROM Distribution & Server Hosting Strategy
 
 ### Phase 1: GitHub Releases (Immediate Launch)
-- **Platform**: `Hatzen/VaultOs` GitHub Releases.
+- **Platform**: `Hatzen/VAU7OS` GitHub Releases.
 - **Limit**: Max 2 GB per file (our bacon OTA zip is ~1.8 GB).
 - **Mandatory Pre-Release Hardware Test Gate**: No build may be published or tagged as a GitHub release without first passing physical verification on a **SHIFTphone 8 (`otter`)** (clean boot, `KernelSU-Next` manager & `su` grant, `copy_assets` provisioning, `CustomOtterControl` checks, and final `WITH_USB_DEBUG=false` air-gap confirmation).
 - **Security**: Direct HTTPS distribution backed by GitHub's enterprise CDN, with SHA-256 and Ed25519 signature files attached to each tag.
 
 ### Phase 2: Dedicated Sovereign Server (Production & OTA)
 - **Infrastructure**: Dedicated Hetzner Cloud Server or Storage Box located in Nuremberg / Falkenstein, Germany.
-- **Domain**: Official mirror (e.g., `releases.vaultos.org` / `update.vaultos.org`).
+- **Domain**: Official mirror (e.g., `releases.vau7os.org` / `update.vau7os.org`).
 - **Web Server**: Caddy / NGINX with strict TLS 1.3, CSP headers, HSTS, and directory listing disabled.
 - **OTA API Endpoint**: Serves a structured, cryptographically signed JSON manifest:
   ```json
@@ -61,11 +61,11 @@ avbtool extract_public_key --key avb.pem --output avb_pk.bin
     "response": [
       {
         "datetime": 1731580800,
-        "filename": "vaultos_otter-ota-v1.0.0.zip",
+        "filename": "vau7os_otter-ota-v1.0.0.zip",
         "id": "v1.0.0",
         "romtype": "official",
         "size": 1932735283,
-        "url": "https://releases.vaultos.org/otter/vaultos_otter-ota-v1.0.0.zip",
+        "url": "https://releases.vau7os.org/otter/vau7os_otter-ota-v1.0.0.zip",
         "version": "1.0.0",
         "sha256": "ab3a323d0f5ce3718fd1e302070be1a22b775377f9ae166f172115cbb87fa574",
         "minisig": "RWQSbY...signature..."
@@ -79,13 +79,13 @@ avbtool extract_public_key --key avb.pem --output avb_pk.bin
 ## 4. Cryptographic Integrity & Anti-Tampering
 
 Every published release must include:
-1. `SHA256SUMS`: Checksums of `boot.img`, `vendor_boot.img`, `dtbo.img`, and `vaultos_otter-ota.zip`.
+1. `SHA256SUMS`: Checksums of `boot.img`, `vendor_boot.img`, `dtbo.img`, and `vau7os_otter-ota.zip`.
 2. `SHA256SUMS.minisig` or `SHA256SUMS.sig`: Cryptographic Ed25519 signature generated with `minisign` or `signify`.
 
 ### Verification Command for Users:
 ```bash
-# Using minisign with VaultOs hardcoded public key:
-minisign -Vm SHA256SUMS -P <VAULTOS_PUBLIC_KEY>
+# Using minisign with VAU7OS hardcoded public key:
+minisign -Vm SHA256SUMS -P <VAU7OS_PUBLIC_KEY>
 sha256sum --check SHA256SUMS
 ```
 
@@ -111,7 +111,7 @@ sha256sum --check SHA256SUMS
 4. **Recovery Transition & Sideload**:
    ```bash
    fastboot reboot recovery
-   adb sideload vaultos_otter-ota.zip
+   adb sideload vau7os_otter-ota.zip
    ```
 
 ---

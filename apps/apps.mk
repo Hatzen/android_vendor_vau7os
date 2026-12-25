@@ -1,12 +1,12 @@
 #
-# SPDX-FileCopyrightText: 2026 VaultOs
+# SPDX-FileCopyrightText: 2026 VAU7OS
 # SPDX-License-Identifier: Apache-2.0
 #
 
 # Default to true if not specified
 WITH_KSU ?= true
 
-# VaultOs Bundled Offline Applications & System Services
+# VAU7OS Bundled Offline Applications & System Services
 # Note: FancyLauncher (KISS) is deactivated in favor of stock Launcher3 / Concept 010 monochrome launcher.
 PRODUCT_PACKAGES += \
     Alibi \
