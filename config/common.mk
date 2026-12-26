@@ -5,7 +5,7 @@
 
 # VAU7OS System Properties
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.vau7os.version=23.2-alpha \
+    ro.vau7os.version=3.0.0 \
     ro.vau7os.airgap=true \
     ro.vau7os.gps.hardware_disabled=true \
     config.disable_telephony=true \
