@@ -2,6 +2,7 @@
 
 # Pfade definieren
 DEST_DIR="/data/media/0/Android/media/org.kiwix.kiwixmobile.standalone"
+DOWNLOAD_KIWIX_DIR="/data/media/0/Download/Kiwix"
 ZIM_FILE="anonymousplanet.org_en_all_2026-05.zim"
 SRC_ZIM="/product/media/kiwix/$ZIM_FILE"
 
@@ -28,6 +29,13 @@ if [ -f "$SRC_ZIM" ] && [ ! -f "$DEST_DIR/$ZIM_FILE" ]; then
     else
         rm -f "$DEST_DIR/.$ZIM_FILE.tmp"
     fi
+fi
+
+# Zero-extra-space hardlink in /sdcard/Download/Kiwix/ so manual selection is trivial
+if [ -f "$DEST_DIR/$ZIM_FILE" ] && [ ! -f "$DOWNLOAD_KIWIX_DIR/$ZIM_FILE" ]; then
+    mkdir -p "$DOWNLOAD_KIWIX_DIR"
+    chmod 0771 "$DOWNLOAD_KIWIX_DIR" 2>/dev/null || true
+    ln "$DEST_DIR/$ZIM_FILE" "$DOWNLOAD_KIWIX_DIR/$ZIM_FILE" 2>/dev/null || true
 fi
 
 # Create standard Neo Backup & SD/Internal VAU7OS bundle directories

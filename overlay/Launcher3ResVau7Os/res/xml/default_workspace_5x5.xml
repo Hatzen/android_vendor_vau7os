@@ -7,8 +7,8 @@
 
     <!-- Hotseat ONLY (screen marks horizontal slot index) -->
     <favorite
-        packageName="com.collabora.libreoffice.snapshot"
-        className="org.libreoffice.androidapp.ui.LibreOfficeUIActivity"
+        packageName="de.hartz.software.customottercontrol"
+        className="de.hartz.software.customottercontrol.VaultGuideLauncher"
         container="-101"
         screen="0"
         x="0"

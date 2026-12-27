@@ -14,5 +14,5 @@ allow vau7os_copy_assets system_file:file r_file_perms;
 # Create and populate Kiwix/VAU7OS directories under /data/media/0 as media_rw.
 allow vau7os_copy_assets media_userdir_file:dir search;
 allow vau7os_copy_assets media_rw_data_file:dir create_dir_perms;
-allow vau7os_copy_assets media_rw_data_file:file create_file_perms;
+allow vau7os_copy_assets media_rw_data_file:file { create_file_perms link };
 
