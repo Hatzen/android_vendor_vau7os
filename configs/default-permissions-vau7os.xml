@@ -11,6 +11,7 @@
         <permission name="android.permission.POST_NOTIFICATIONS" fixed="false" />
         <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
         <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false" />
+        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="false" />
     </exception>
     <exception package="com.machiav3lli.backup">
         <permission name="android.permission.POST_NOTIFICATIONS" fixed="false" />
@@ -28,4 +29,3 @@
         <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false" />
     </exception>
 </exceptions>
-

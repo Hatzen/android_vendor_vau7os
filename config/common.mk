@@ -5,7 +5,7 @@
 
 # VAU7OS System Properties
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.vau7os.version=3.2.0 \
+    ro.vau7os.version=3.2.1 \
     ro.vau7os.airgap=true \
     ro.vau7os.gps.hardware_disabled=true \
     config.disable_telephony=true \
@@ -29,6 +29,7 @@ PRODUCT_PACKAGES += \
 # Security Configurations, Init Services & Component Overrides
 PRODUCT_COPY_FILES += \
     vendor/vau7os/configs/component-override.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/component-override.xml \
+    vendor/vau7os/configs/vau7os-sysconfig.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/vau7os-sysconfig.xml \
     vendor/vau7os/configs/privapp-permissions-vau7os.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-vau7os.xml \
     vendor/vau7os/configs/default-permissions-vau7os.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-vau7os.xml \
     vendor/vau7os/configs/default-permissions-kiwix.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-kiwix.xml \

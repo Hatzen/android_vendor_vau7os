@@ -20,6 +20,7 @@
         <permission name="android.permission.SCHEDULE_EXACT_ALARM" />
         <permission name="android.permission.ACCESS_CACHE_FILESYSTEM" />
         <permission name="android.permission.RECOVERY" />
+        <permission name="android.permission.BLUETOOTH_PRIVILEGED" />
     </privapp-permissions>
 </permissions>
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 VAU7OS
+    SPDX-License-Identifier: Apache-2.0
+-->
+<config>
+    <!-- Allow CustomOtterControl Air-Gap Radio Guard to receive BT/NFC state changes -->
+    <allow-implicit-broadcast action="android.bluetooth.adapter.action.STATE_CHANGED" />
+    <allow-implicit-broadcast action="android.nfc.action.ADAPTER_STATE_CHANGED" />
+</config>
