@@ -10,6 +10,11 @@ service copy_assets /product/bin/copy_assets.sh
     oneshot
     disabled
 
+on post-fs-data
+    # Prepare staging directory for offline SD-card A/B OS OTAs (CustomOtterControl -> UpdateEngine)
+    mkdir /data/ota_package/vau7os 0775 system cache
+    restorecon_recursive /data/ota_package
+
 on boot
     # VAU7OS Air-Gap & Battery Optimization: stop radio/wifi daemons for disabled hardware
     stop vendor.qcrild

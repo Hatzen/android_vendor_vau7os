@@ -1,0 +1,7 @@
+# Allow privileged system app (CustomOtterControl) to stage verified SD-card
+# OTA packages into /data/ota_package/ and apply A/B updates via update_engine.
+binder_call(priv_app, update_engine)
+allow priv_app update_engine_service:service_manager find;
+allow priv_app recovery_service:service_manager find;
+allow priv_app ota_package_file:dir create_dir_perms;
+allow priv_app ota_package_file:file create_file_perms;
