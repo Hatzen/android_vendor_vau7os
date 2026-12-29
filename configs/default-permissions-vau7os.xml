@@ -28,4 +28,12 @@
         <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
         <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false" />
     </exception>
+    <exception package="org.kiwix.kiwixmobile.standalone">
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false" />
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
+        <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false" />
+    </exception>
+    <exception package="eu.bastegra.software.parannoying">
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false" />
+    </exception>
 </exceptions>

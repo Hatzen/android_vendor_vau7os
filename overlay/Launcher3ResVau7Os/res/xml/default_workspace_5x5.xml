@@ -32,7 +32,7 @@
         y="0" />
 
     <favorite
-        packageName="de.hartz.software.parannoying"
+        packageName="eu.bastegra.software.parannoying"
         className="de.hartz.software.parannoying.core.activities.insecured.SplashActivity"
         container="-101"
         screen="3"

@@ -278,7 +278,7 @@ android_app_import {
 
 android_app_import {
     name: "LinuxWiki",
-    apk: "LinuxWiki/com.inspiredandroid.linuxcommandbibliotheca_170.apk",
+    apk: "LinuxWiki/com.inspiredandroid.linuxcommandbibliotheca_177.apk",
     presigned: true,
     preprocessed: true,
     product_specific: true,
@@ -304,7 +304,7 @@ android_app_import {
 
 android_app_import {
     name: "Maps",
-    apk: "Maps/OrganicMaps-26072306-web-release.apk",
+    apk: "Maps/OrganicMaps-26122602-web-release.apk",
     certificate: "platform",
     product_specific: true,
     dex_preopt: {
@@ -338,19 +338,8 @@ android_app_import {
 
 android_app_import {
     name: "Parannoying",
-    apk: "Parannoying/app-prod-release.apk",
+    apk: "Parannoying/app-prod-play-release.apk",
     certificate: "platform",
-    product_specific: true,
-    dex_preopt: {
-        enabled: false,
-    },
-}
-
-android_app_import {
-    name: "SkyMap",
-    apk: "SkyMap/com.google.android.stardroid_1704.apk",
-    presigned: true,
-    preprocessed: true,
     product_specific: true,
     dex_preopt: {
         enabled: false,
@@ -362,8 +351,22 @@ android_app_import {
 }
 
 android_app_import {
+    name: "SkyMap",
+    apk: "SkyMap/com.google.android.stardroid_1816.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    optional_uses_libs: [
+        "androidx.camera.extensions.impl",
+    ],
+}
+
+android_app_import {
     name: "Stepsy",
-    apk: "Stepsy/app-full-release.apk",
+    apk: "Stepsy/Stepsy-2.0.0-foss.apk",
     presigned: true,
     preprocessed: true,
     product_specific: true,
@@ -392,7 +395,7 @@ android_app_import {
 
 android_app_import {
     name: "VLC",
-    apk: "VLC/org.videolan.vlc_13070108.apk",
+    apk: "VLC/org.videolan.vlc_13070206.apk",
     certificate: "platform",
     product_specific: true,
     dex_preopt: {
@@ -406,7 +409,7 @@ android_app_import {
 
 android_app_import {
     name: "Wiki",
-    apk: "Wiki/v3.14.1-universal-standalone.apk",
+    apk: "Wiki/v4.1.0-universal-standalone.apk",
     presigned: true,
     preprocessed: true,
     product_specific: true,
